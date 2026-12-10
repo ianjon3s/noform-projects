@@ -1,3 +1,10 @@
+@use "sass:color";
+@use "../1-settings/settings.colours";
+@use "../1-settings/settings.global" as settings2;
+@use "../2-tools/tools.fonts" as tools2;
+@use "../2-tools/tools.helpers";
+@use "../2-tools/tools.mixins" as tools3;
+
 /* ==========================================================================
    #AUDIO INTERFACE
    ========================================================================== */
@@ -64,9 +71,9 @@
         position: absolute;
         bottom: 5%;
         left: 50%;
-        @include vendor(transform, translateX(-50%));
+        @include tools.vendor(transform, translateX(-50%));
         text-align: center;
-        @include font-bold;
+        @include tools2.font-bold;
         font-size: 0.875em;
         line-height: 1;
         white-space: nowrap;
@@ -78,7 +85,7 @@
         left: 50%;
         width: 66%;
         height: 66%;
-        @include vendor(transform, translateX(-50%));
+        @include tools.vendor(transform, translateX(-50%));
         .knob {
             position: absolute;
             width: 100%;
@@ -105,40 +112,40 @@
                 left: 48%;
                 width: 4%;
                 height: 35%;
-                background: $white;
+                background: settings.$white;
             }
             &.rotate--1 {
-                @include vendor(transform, rotate(30deg));
+                @include tools.vendor(transform, rotate(30deg));
             }
             &.rotate--2 {
-                @include vendor(transform, rotate(60deg));
+                @include tools.vendor(transform, rotate(60deg));
             }
             &.rotate--3 {
-                @include vendor(transform, rotate(90deg));
+                @include tools.vendor(transform, rotate(90deg));
             }
             &.rotate--4 {
-                @include vendor(transform, rotate(120deg));
+                @include tools.vendor(transform, rotate(120deg));
             }
             &.rotate--5 {
-                @include vendor(transform, rotate(150deg));
+                @include tools.vendor(transform, rotate(150deg));
             }
             &.rotate--6 {
-                @include vendor(transform, rotate(180deg));
+                @include tools.vendor(transform, rotate(180deg));
             }
             &.rotate--7 {
-                @include vendor(transform, rotate(210deg));
+                @include tools.vendor(transform, rotate(210deg));
             }
             &.rotate--8 {
-                @include vendor(transform, rotate(240deg));
+                @include tools.vendor(transform, rotate(240deg));
             }
             &.rotate--9 {
-                @include vendor(transform, rotate(270deg));
+                @include tools.vendor(transform, rotate(270deg));
             }
             &.rotate--10 {
-                @include vendor(transform, rotate(300deg));
+                @include tools.vendor(transform, rotate(300deg));
             }
             &.rotate--11 {
-                @include vendor(transform, rotate(330deg));
+                @include tools.vendor(transform, rotate(330deg));
             }
         }
     }
@@ -149,8 +156,8 @@
         left: 50%;
         width: 44%;
         height: 44%;
-        @include vendor(transform, translateX(-50%));
-        background: $white;
+        @include tools.vendor(transform, translateX(-50%));
+        background: settings.$white;
         border-radius: 100px;
         border: 5px solid #777777;
         .top {
@@ -168,7 +175,7 @@
                 height: 80%;
                 top: 10%;
                 left: 10%;
-                border: 2px solid rgba($black, 0.25);
+                border: 2px solid rgba(settings.$black, 0.25);
                 border-radius: 100px;
             }
         }
@@ -212,7 +219,7 @@
 
 .p-audio__nameplate {
     background: rgba(#2C2C2C, 0.8);
-    color: $white;
+    color: settings.$white;
     border-radius: 4px;
     width: 100%;
     height: 0;
@@ -226,10 +233,10 @@
         position: absolute;
         left: 50%;
         top: 50%;
-        @include vendor(transform, translate(-50%, -50%));
+        @include tools.vendor(transform, translate(-50%, -50%));
         margin: 0;
         padding: 0;
-        @include font-bold;
+        @include tools2.font-bold;
         // text-transform: uppercase;
         font-size: 3em;
     }
@@ -274,7 +281,7 @@
     width: 100%;
     background: #444444;
     height: 36px;
-    @include vendor(transform, translateY(-50%));
+    @include tools.vendor(transform, translateY(-50%));
 }
 
 .p-audio__info {
@@ -282,7 +289,7 @@
     bottom: 7.5%;
     left: 0;
     width: 100%;
-    color: $white;
+    color: settings.$white;
     z-index: 15;
     text-align: center;
     button {
@@ -290,20 +297,20 @@
         -webkit-appearance: none;
         -moz-appearance: none;
         border: none;
-        @include font-bold;
+        @include tools2.font-bold;
         padding: 0.5em 0.75em;
         margin-bottom: 1em;
         border-radius: 4px;
-        background-color: darken($link, 20%);
-        color: $white;
-        transition: background-color $global-transition-duration $global-transition-type;
+        background-color: color.adjust(settings.$link, $lightness: -20%);
+        color: settings.$white;
+        transition: background-color settings2.$global-transition-duration settings2.$global-transition-type;
         &:hover,
         &:focus,
         &:active {
-            background-color: darken($link, 30%);
+            background-color: color.adjust(settings.$link, $lightness: -30%);
         }
     }
     p a {
-        @include link-underline;
+        @include tools3.link-underline;
     }
 }

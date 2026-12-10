@@ -1,16 +1,14 @@
 {
   "engines": {
-    "node": "14.x"
+    "node": ">=20.19"
   },
   "dependencies": {
-    "gulp": "^4.0.2"
+    "gulp": "^5"
   },
   "license": "UNLICENSED",
   "devDependencies": {
-    "gulp-image": "^4.1.0",
-    "gulp-plumber": "^1.1.0",
-    "gulp-sass": "^3.1.0",
-    "gulp-watch": "^4.3.11"
+    "gulp-sass": "^6",
+    "sass": "^1.109.0"
   },
   "scripts": {
     "build": "gulp build"

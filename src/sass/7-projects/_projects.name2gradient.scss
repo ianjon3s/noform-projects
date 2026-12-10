@@ -1,3 +1,7 @@
+@use "../1-settings/settings.colours";
+@use "../2-tools/tools.fonts";
+@use "../5-objects/objects.text-sizes";
+
 /* ==========================================================================
    #NAME2GRADIENT
    ========================================================================== */
@@ -12,23 +16,23 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background: $white;
+    background: settings.$white;
     
     .p-n2g__ui {
-        background: rgba($off-white, 0.7);
+        background: rgba(settings.$off-white, 0.7);
         width: 90%;
         max-width: 340px;
     }
 
     .p-n2g__header {
-        background: $black;
-        color: $white;
+        background: settings.$black;
+        color: settings.$white;
         width: 100%;
         padding: 0.5em;
         text-align: center;
         margin: 0;
-        @include font-size--header-sm;
-        @include font-ultrabold;
+        @include objects.font-size--header-sm;
+        @include tools.font-ultrabold;
     }
 
     .p-n2g__string {
@@ -36,9 +40,9 @@
         position: absolute;
         bottom: 17px;
         padding: 0.5em 1em;
-        background: $black;
-        color: $white;
-        @include font-bold;
+        background: settings.$black;
+        color: settings.$white;
+        @include tools.font-bold;
         letter-spacing: 0.05em;
         border-radius: 20px;
         font-size: 0.875em;
@@ -66,12 +70,12 @@
     }
 
     .p-n2g-form__label {
-        @include font-size--body-sm;
-        @include font-bold;
+        @include objects.font-size--body-sm;
+        @include tools.font-bold;
     }
 
     .p-n2g-form__input {
-        @include font-size--body-md;
+        @include objects.font-size--body-md;
         padding: 0.5em;
     }
 }

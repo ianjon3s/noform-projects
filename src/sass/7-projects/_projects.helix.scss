@@ -1,3 +1,9 @@
+@use "sass:color";
+@use "../1-settings/settings.colours";
+@use "../1-settings/settings.global" as settings2;
+@use "../2-tools/tools.fonts";
+@use "../2-tools/tools.mixins" as tools2;
+
 /* ==========================================================================
    #HELIX SPINNER
    ========================================================================== */
@@ -73,7 +79,7 @@
     bottom: 5%;
     left: 0;
     width: 100%;
-    color: $white;
+    color: settings.$white;
     z-index: 15;
     text-align: center;
     button {
@@ -81,22 +87,22 @@
         -webkit-appearance: none;
         -moz-appearance: none;
         border: none;
-        @include font-bold;
+        @include tools.font-bold;
         padding: 0.5em 0.75em;
         margin-bottom: 1em;
         border-radius: 4px;
         min-width: 220px;
-        background-color: darken($link, 20%);
-        color: $white;
-        transition: background-color $global-transition-duration $global-transition-type;
+        background-color: color.adjust(settings.$link, $lightness: -20%);
+        color: settings.$white;
+        transition: background-color settings2.$global-transition-duration settings2.$global-transition-type;
         &:hover,
         &:focus,
         &:active {
-            background-color: darken($link, 30%);
+            background-color: color.adjust(settings.$link, $lightness: -30%);
         }
     }
     p a {
-        @include link-underline;
+        @include tools2.link-underline;
     }
 }
 

@@ -1,3 +1,9 @@
+@use "../1-settings/settings.colours";
+@use "../1-settings/settings.global" as settings2;
+@use "../2-tools/tools.fonts" as tools2;
+@use "../2-tools/tools.mixins";
+@use "../5-objects/objects.text-sizes";
+
 /* ==========================================================================
    #CARD
    ========================================================================== */
@@ -28,12 +34,12 @@
     }
 
     .c-card__img {
-        background: $black;
+        background: settings.$black;
     }
 
     .c-card__img img {
         opacity: 0.85;
-        transition: opacity $global-transition-duration $global-transition-type;
+        transition: opacity settings2.$global-transition-duration settings2.$global-transition-type;
     }
     
     .c-card__content {
@@ -42,8 +48,8 @@
     }
 
     .c-card__title {
-        @include font-size--body-lg;
-        @include link-underline($highlight);
-        @include font-bold;
+        @include objects.font-size--body-lg;
+        @include tools.link-underline(settings.$highlight);
+        @include tools2.font-bold;
     }
 }

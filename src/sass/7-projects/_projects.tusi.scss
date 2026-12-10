@@ -1,3 +1,6 @@
+@use "../1-settings/settings.colours";
+@use "../5-objects/objects.text-sizes";
+
 /* ==========================================================================
    #TUSI COUPLE
    ========================================================================== */
@@ -55,11 +58,11 @@
 
 .p-tusi-ui {
     margin-top: auto;
-    color: $white;
+    color: settings.$white;
     text-align: center;
     #p-tusi-ui__title,
     .p-tusi-ui__title {
-        @include font-size--body-lg;
+        @include objects.font-size--body-lg;
         margin: 0 0 0.2em;
     }
     fieldset + fieldset{

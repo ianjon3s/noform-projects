@@ -1,3 +1,6 @@
+@use "../1-settings/settings.colours";
+@use "../2-tools/tools.fonts";
+
 /* ==========================================================================
    #GENERATOR
    ========================================================================== */
@@ -250,11 +253,11 @@ $generator-col-bg: $generator-col-5;
         margin: 0;
         padding: 0.5em 1em;
         font-size: 1.6em;
-        border: 3px solid $white;
+        border: 3px solid settings.$white;
         position: relative;
-        background: $white;
+        background: settings.$white;
         cursor: pointer;
-        @include font-bold;
+        @include tools.font-bold;
         &::after {
             content: '';
             position: absolute;
@@ -262,11 +265,11 @@ $generator-col-bg: $generator-col-5;
             top: 0;
             width: 100%;
             height: 100%;
-            border: 3px solid $black;
+            border: 3px solid settings.$black;
         }
         &:active {
-            background-color: $link;
-            color: $white;
+            background-color: settings.$link;
+            color: settings.$white;
         }
     }
 }

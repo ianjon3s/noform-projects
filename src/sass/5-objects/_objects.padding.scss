@@ -1,3 +1,5 @@
+@use "../2-tools/tools.mq";
+
 /* ==========================================================================
    #PADDING
    ========================================================================== */
@@ -7,13 +9,13 @@
 
 @mixin o-padding {
     padding: 1.5rem 1rem;
-    @include mq($from: mobile--wide){
+    @include tools.mq($from: mobile--wide){
         padding: 2rem 1.5rem;
     }
-    @include mq($from: tablet){
+    @include tools.mq($from: tablet){
         padding: 2.25rem;
     }
-    @include mq($from: wide){
+    @include tools.mq($from: wide){
         padding: 3rem;
     }
 }

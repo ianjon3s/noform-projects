@@ -1,3 +1,7 @@
+@use "../1-settings/settings.colours";
+@use "../2-tools/tools.fonts";
+@use "../5-objects/objects.text-sizes";
+
 /* ==========================================================================
    #BACK TO INDEX LINK
    ========================================================================== */
@@ -5,25 +9,25 @@
 .c-back {
     position: fixed;
     z-index: 5000;
-    @include font-size--body-md;
+    @include objects.font-size--body-md;
     top: 0;
     left: 50%;
     transform: translateX(-50%);
     
     .c-back__btn {
-        background: $highlight;
-        color: $black;
+        background: settings.$highlight;
+        color: settings.$black;
         text-decoration: none;
-        @include font-bold;
+        @include tools.font-bold;
         padding: 0.25em 1em 0.5em;
         display: inline-block;
         border-radius: 0 0 50% 50%;
         white-space: nowrap;
-        border: 2px solid $highlight;
+        border: 2px solid settings.$highlight;
         &:hover {
-            background: $link;
-            color: $white;
-            border-color: $link;
+            background: settings.$link;
+            color: settings.$white;
+            border-color: settings.$link;
         }
     }
 
