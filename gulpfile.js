@@ -1,6 +1,5 @@
 const gulp       = require("gulp")
-const sass       = require('gulp-sass')
-const image      = require('gulp-image')
+const sass       = require('gulp-sass')(require('sass'))
 
 const paths = {
   src: {
@@ -33,7 +32,7 @@ gulp.task('js:compress', () => {
  */
 gulp.task('update:fonts', () => {
   return gulp
-    .src(paths.src.fonts)
+    .src(paths.src.fonts, { encoding: false })
     .pipe(gulp.dest(paths.build.fonts))
 });
 
@@ -42,8 +41,7 @@ gulp.task('update:fonts', () => {
  */
 gulp.task('update:images', () => {
   return gulp
-    .src(paths.src.images)
-    .pipe(image())
+    .src(paths.src.images, { encoding: false })
     .pipe(gulp.dest(paths.build.images))
 });
 
@@ -60,7 +58,7 @@ gulp.task('update:sass', () => {
     .src(paths.src.sass)
     .pipe(
       sass({
-        outputStyle: 'compressed'
+        style: 'compressed'
       })
       .on('error', sass.logError)
     )
@@ -71,7 +69,7 @@ gulp.task('update:sass', () => {
  *
  */
 gulp.task('watch:fonts', () =>
-  gulp.watch(paths.src.js, gulp.series('update:fonts'))
+  gulp.watch(paths.src.fonts, gulp.series('update:fonts'))
 );
 
 /**

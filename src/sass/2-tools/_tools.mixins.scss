@@ -1,16 +1,19 @@
+@use "../1-settings/settings.colours";
+@use "../1-settings/settings.global" as settings2;
+
 ///* ========================================================================
 //   #CUSTOM MIXINS
 //   ======================================================================== */
 
 // Mixin to add animated link underline
 
-@mixin link-underline($color:$link) {
+@mixin link-underline($color:settings.$link) {
     text-decoration: none;
     background-image: linear-gradient($color, $color);
     background-position: 100% 100%;
     background-repeat: no-repeat;
     background-size: 100% 18%;
-    transition: background-size $global-transition-duration $global-transition-type;
+    transition: background-size settings2.$global-transition-duration settings2.$global-transition-type;
     padding-bottom: 0.1em;
     display: inline;
     &:hover, 

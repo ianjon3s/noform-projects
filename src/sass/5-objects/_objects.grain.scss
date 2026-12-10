@@ -1,10 +1,13 @@
+@use "../2-tools/tools.helpers";
+@use "../2-tools/tools.mq" as tools2;
+
 /* ==========================================================================
    #GRAIN
    ========================================================================== */
 
 
 .o-grain {
-    @include vendor(user-select, none);
+    @include tools.vendor(user-select, none);
     pointer-events: none;
     background-image: url('../images/grain.png');
     background-repeat: repeat;
@@ -21,7 +24,7 @@
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
 
-    @include mq($from: tablet){
+    @include tools2.mq($from: tablet){
         height: 300%;
         width: 300%;
         top: -100%;

@@ -1,3 +1,8 @@
+@use "../1-settings/settings.colours" as settings2;
+@use "../1-settings/settings.global";
+@use "../2-tools/tools.fonts";
+@use "../2-tools/tools.mq" as tools2;
+
 /* ==========================================================================
    #TEXT ELEMENTS
    ========================================================================== */
@@ -14,7 +19,7 @@ p {
 a {
     color: inherit;
     text-decoration: underline;
-    transition: background-color $global-transition-duration $global-transition-type, color $global-transition-duration $global-transition-type, border-color $global-transition-duration $global-transition-type;
+    transition: background-color settings.$global-transition-duration settings.$global-transition-type, color settings.$global-transition-duration settings.$global-transition-type, border-color settings.$global-transition-duration settings.$global-transition-type;
 }
 a :-moz-any-link:focus { outline: none;}
 
@@ -59,20 +64,20 @@ table {
         vertical-align: center;
     }
     th {
-        @include font-bold;
+        @include tools.font-bold;
         text-align: left;
         padding: 14px 10px;
         vertical-align: center;
-        border-bottom: 2px solid $grey;
+        border-bottom: 2px solid settings2.$grey;
     }
-    @include mq(desktop) {
+    @include tools2.mq(desktop) {
         margin-bottom: 60px;
     }
 }
 
 // Code
 kbd, code, samp, pre {
-    background: $off-white;
+    background: settings2.$off-white;
     font-family: 'Courier New', Courier, monospace;
     padding: 4px;
 }
@@ -145,10 +150,10 @@ figcaption {
 }
 
 ::-moz-selection {
-    background: $highlight;
-    color: $black;
+    background: settings2.$highlight;
+    color: settings2.$black;
 }
 ::selection {
-    background: $highlight;
-    color: $black;
+    background: settings2.$highlight;
+    color: settings2.$black;
 }

@@ -1,3 +1,6 @@
+@use "../2-tools/tools.helpers";
+@use "../2-tools/tools.mq" as tools2;
+
 /* ==========================================================================
    #HIDE
    ========================================================================== */
@@ -8,7 +11,7 @@
  */
 
 .u-hidden-visually {
-  @include inuit-hidden-visually();
+  @include tools.inuit-hidden-visually();
 }
 
 
@@ -25,13 +28,13 @@
  */
 
 .u-desktop-only {
-  @include mq($until: desktop){
-    @include inuit-hidden-visually();
+  @include tools2.mq($until: desktop){
+    @include tools.inuit-hidden-visually();
   }
 }
 
 .u-device-only {
-  @include mq($from: desktop){
-    @include inuit-hidden-visually();
+  @include tools2.mq($from: desktop){
+    @include tools.inuit-hidden-visually();
   }
 }

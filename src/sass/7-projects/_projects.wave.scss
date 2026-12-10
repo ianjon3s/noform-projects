@@ -1,3 +1,7 @@
+@use "../1-settings/settings.colours";
+@use "../2-tools/tools.mixins";
+@use "../5-objects/objects.text-sizes";
+
 /* ==========================================================================
    #WAVE MACHINE
    ========================================================================== */
@@ -50,7 +54,7 @@
         position: relative;
         width: 1px;
         height: 100%;
-        background: rgba($white, 0.15);
+        background: rgba(settings.$white, 0.15);
     }
 
     .p-wave-machine__node {
@@ -86,7 +90,7 @@
 // Generate animation delays to form wave
 
 @for $i from 1 through 24 {
-    &:nth-child(#{$i}) > .p-wave-machine__node {
+    .p-wave-machine__line:nth-child(#{$i}) > .p-wave-machine__node {
         animation-delay: $i * (50ms) + 50ms;
     }
 }
@@ -94,18 +98,18 @@
 
 .p-wave-ui {
     margin-top: auto;
-    color: $white;
+    color: settings.$white;
     text-align: center;
     max-width: 400px;
     #p-wave-ui__title {
-        @include font-size--body-lg;
+        @include objects.font-size--body-lg;
         margin: 0 0 0.2em;
     }
     p {
         padding-top: 1em;
     }
     p a {
-        @include link-underline;
+        @include tools.link-underline;
     }
 }
 

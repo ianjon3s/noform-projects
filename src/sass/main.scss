@@ -1,61 +1,61 @@
 //
 // Settings ---- Sass vars, etc.
-@import "1-settings/settings.global";            //  The global settings file contains any project-wide variables; things that need to be made available to the entire codebase.
-@import "1-settings/settings.colours";           //  Project colour settings
-@import "1-settings/settings.font-files";        //  For adding @fontface files
+@use "1-settings/settings.global";            //  The global settings file contains any project-wide variables; things that need to be made available to the entire codebase.
+@use "1-settings/settings.colours" as settings2;           //  Project colour settings
+@use "1-settings/settings.font-files" as settings3;        //  For adding @fontface files
 
 
 //
 // Tools --- Functions and mixins.
-@import "2-tools/tools.mq";                      //  Allows us to target responsive
-@import "2-tools/tools.fonts";                   //  Mixins loading font styles and weights
-@import "2-tools/tools.helpers";                 //  Mixins for common features: bg-cover; blur; clearfix; drop-shadow; gradient; hidden; inline-block; transitions; vendor
-@import "2-tools/tools.mixins";                  //  Custom project-specific mixins
+@use "2-tools/tools.mq";                      //  Allows us to target responsive
+@use "2-tools/tools.fonts" as tools2;                   //  Mixins loading font styles and weights
+@use "2-tools/tools.helpers" as tools3;                 //  Mixins for common features: bg-cover; blur; clearfix; drop-shadow; gradient; hidden; inline-block; transitions; vendor
+@use "2-tools/tools.mixins" as tools4;                  //  Custom project-specific mixins
 
 
 //
 // Generic --- Generic, high-level styling, like resets, etc.
-@import "3-generic/generic.box-sizing";          //  More sensible default box-sizing
-@import "3-generic/generic.normalize";           //  Set of defaults to bring unify browser styles.
-@import "3-generic/generic.reset";               //  A very simple reset that sits on top of Normalize.css.
+@use "3-generic/generic.box-sizing";          //  More sensible default box-sizing
+@use "3-generic/generic.normalize" as generic2;           //  Set of defaults to bring unify browser styles.
+@use "3-generic/generic.reset" as generic3;               //  A very simple reset that sits on top of Normalize.css.
 
 
 //
 // Elements --- Unclasses HTML elements (e.g. `h2`, `ul`).
-@import "4-elements/elements.text";              //  Defaults text styles for standard pages
-@import "4-elements/elements.page";              //  Simple page-level setup.
-@import "4-elements/elements.images";            //  Fluid images for responsive purposes.
+@use "4-elements/elements.text";              //  Defaults text styles for standard pages
+@use "4-elements/elements.page" as elements2;              //  Simple page-level setup.
+@use "4-elements/elements.images" as elements3;            //  Fluid images for responsive purposes.
 
 
 //
 // Objects --- Objects and abstractions.
-@import "5-objects/objects.padding";             //  Responsive inline padding
-@import "5-objects/objects.grid"; 
-@import "5-objects/objects.text-sizes";
-@import "5-objects/objects.grain";
-@import "5-objects/objects.input-group";
+@use "5-objects/objects.padding";             //  Responsive inline padding
+@use "5-objects/objects.grid" as objects2; 
+@use "5-objects/objects.text-sizes" as objects3;
+@use "5-objects/objects.grain" as objects4;
+@use "5-objects/objects.input-group" as objects5;
 
 //
 // Components --- Your designed UI elements
-@import "6-components/components.header";
-@import "6-components/components.card";
-@import "6-components/components.back";
+@use "6-components/components.header";
+@use "6-components/components.card" as components2;
+@use "6-components/components.back" as components3;
 
 
 //
 // Projects
-@import "7-projects/projects.tusi";
-@import "7-projects/projects.generator";
-@import "7-projects/projects.moire";
-@import "7-projects/projects.name2gradient";
-@import "7-projects/projects.audio-interface";
-@import "7-projects/projects.helix";
-@import "7-projects/projects.wave";
-@import "7-projects/projects.moire-grid";
-@import "7-projects/projects.molnar";
-@import "7-projects/projects.steps";
-@import "7-projects/projects.stereo";
+@use "7-projects/projects.tusi";
+@use "7-projects/projects.generator" as projects2;
+@use "7-projects/projects.moire" as projects3;
+@use "7-projects/projects.name2gradient" as projects4;
+@use "7-projects/projects.audio-interface" as projects5;
+@use "7-projects/projects.helix" as projects6;
+@use "7-projects/projects.wave" as projects7;
+@use "7-projects/projects.moire-grid" as projects8;
+@use "7-projects/projects.molnar" as projects9;
+@use "7-projects/projects.steps" as projects10;
+@use "7-projects/projects.stereo" as projects11;
 
 //
 // Utilities --- Overrides and helper classes.
-@import "8-utilities/utilities.hide";            //  Hide only visually, but have it available for screen readers.
+@use "8-utilities/utilities.hide";            //  Hide only visually, but have it available for screen readers.

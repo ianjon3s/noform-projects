@@ -1,10 +1,14 @@
+@use "../1-settings/settings.colours";
+@use "../1-settings/settings.global" as settings2;
+@use "../2-tools/tools.mixins";
+
 /* ==========================================================================
    #HEADER
    ========================================================================== */
 
 .c-header {
-    background: $black;
-    color: $white;
+    background: settings.$black;
+    color: settings.$white;
 
     .c-header__wrap {
         -webkit-animation: slide-in-top 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 100ms both;
@@ -12,11 +16,11 @@
     }
 
     h1 {
-        max-width: $global-text-max;
+        max-width: settings2.$global-text-max;
     }
 
     h2 a {
-        @include link-underline;
+        @include tools.link-underline;
     }
 }
 

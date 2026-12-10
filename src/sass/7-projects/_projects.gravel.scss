@@ -1,8 +1,15 @@
+@use "sass:color";
+@use "../1-settings/settings.colours";
+@use "../1-settings/settings.global" as settings2;
+@use "../2-tools/tools.mixins";
+
 /* ==========================================================================
    #GRAVEL
    ========================================================================== */
 
 
+
+@use "sass:math";
 
 .p-gravel {
     position: fixed;
@@ -14,7 +21,7 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background: $black;
+    background: settings.$black;
 
     .p-gravel__wrap {
         width: 1000px;
@@ -49,7 +56,7 @@
                 height: 100%;
             }
             span > span > span {
-                border: 1px solid $white;
+                border: 1px solid settings.$white;
                
             }
         }
@@ -60,20 +67,20 @@ $row: 1;
 @while $row < 21 {
     .row--#{$row} {
         span > span > span {
-            background: lighten($black, ($row * 0.5));
+            background: color.adjust(settings.$black, $lightness: ($row * 0.5%));
         }
     }
     $i: 1;
     @while $i < 13 {
         .row--#{$row} {
             .rotate--#{$i} > span {
-                transform: rotate(#{$i * ($row / 3)}deg);
+                transform: rotate(#{$i * math.div($row, 3)}deg);
             }
             .translateX--#{$i} > span > span {
-                transform: translateX(#{$i * 1% * (($row * $row) / 40)});
+                transform: translateX(#{$i * 1% * (($row * $row) * 0.025)});
             }
             .translateY--#{$i} > span > span > span {
-                transform: translateY(#{$i * 1% * (($row * $row) / 40)});
+                transform: translateY(#{$i * 1% * (($row * $row) * 0.025)});
             }
         }
         $i: $i + 1;
@@ -100,7 +107,7 @@ $row: 1;
     bottom: 4%;
     left: 0;
     width: 100%;
-    color: $white;
+    color: settings.$white;
     z-index: 15;
     text-align: center;
     padding: 0 1em;
@@ -114,16 +121,16 @@ $row: 1;
         padding: 0.5em 0.75em;
         margin-bottom: 0.75em;
         border-radius: 4px;
-        background-color: darken($link, 20%);
-        color: $white;
-        transition: background-color $global-transition-duration $global-transition-type;
+        background-color: color.adjust(settings.$link, $lightness: -20%);
+        color: settings.$white;
+        transition: background-color settings2.$global-transition-duration settings2.$global-transition-type;
         &:hover,
         &:focus,
         &:active {
-            background-color: darken($link, 30%);
+            background-color: color.adjust(settings.$link, $lightness: -30%);
         }
     }
     p a {
-        @include link-underline;
+        @include tools.link-underline;
     }
 }
