@@ -1,0 +1,70 @@
+@use "sass:color";
+@use "../1-settings/settings.colours";
+@use "../1-settings/settings.global" as settings2;
+@use "../5-objects/objects.text-sizes";
+
+/* ==========================================================================
+   #KALEIDOSCOPIC
+   ========================================================================== */
+
+.p-kaleidoscopic {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #171717;
+    overflow: hidden;
+
+    .p-kaleidoscopic__canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+}
+
+/* UI
+   ========================================================================== */
+
+.p-kaleidoscopic__info {
+    position: fixed;
+    bottom: 5%;
+    left: 0;
+    width: 100%;
+    color: settings.$white;
+    z-index: 15;
+    text-align: center;
+    padding: 0 1em;
+    .p-kaleidoscopic__title {
+        @include objects.font-size--body-lg;
+        display: inline-block;
+        margin: 0 0 0.2em;
+        padding: 0.1em 0.5em;
+        border-radius: 4px;
+    }
+    .o-input-group__item input:not(:checked) ~ label {
+        background-color: #171717;
+    }
+    button {
+        cursor: pointer;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        border: none;
+        font-weight: 700;
+        min-width: 220px;
+        padding: 0.5em 0.75em;
+        margin-bottom: 1em;
+        border-radius: 4px;
+        background-color: color.adjust(settings.$link, $lightness: -20%);
+        color: settings.$white;
+        transition: background-color settings2.$global-transition-duration settings2.$global-transition-type;
+        &:hover,
+        &:focus,
+        &:active {
+            background-color: color.adjust(settings.$link, $lightness: -30%);
+        }
+    }
+}
